@@ -1,0 +1,12 @@
+name: rqrcode_cr
+version: 0.1.0
+crystal: ">= 1.21.0"
+description: |
+  Порт rqrcode 2.2.0 + rqrcode_core 1.2.0 (github.com/whitesmith/rqrcode)
+  на Crystal — 1:1 API. Генерация QR-кодов (numeric/alphanumeric/byte_8bit,
+  мульти-сегменты, уровни коррекции L/M/Q/H, версии 1–40) и рендереры:
+  as_html / as_svg (rect + path) / as_ansi / as_png (чистый Crystal,
+  без внешних зависимостей — встроенный мини-PNG вместо chunky_png).
+
+authors:
+  - oleg
