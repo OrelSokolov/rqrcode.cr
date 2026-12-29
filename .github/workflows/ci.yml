@@ -56,7 +56,12 @@ jobs:
         include:
           - { os: ubuntu-latest, crystal: latest }
           - { os: ubuntu-latest, crystal: "1.21" } # minimum from shard.yml
-          - { os: macos-latest, crystal: latest }
+          # Not macos-latest (= macos-26 arm64): GitHub's hosted arm64 Macs are
+          # over capacity since Nov 2026 — such jobs sit in the queue and are
+          # cancelled after ~15 min with "not acquired by Runner", zero steps run
+          # (actions/runner-images#15291). The Intel pool is separate;
+          # aarch64-apple-darwin is type-checked in `compile`.
+          - { os: macos-26-intel, crystal: latest }
           - { os: windows-latest, crystal: latest }
     steps:
       - uses: actions/checkout@v7
