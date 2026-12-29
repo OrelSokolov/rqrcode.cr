@@ -1,4 +1,4 @@
-# rqrcode.cr
+# rqrcode.cr [![CI](https://github.com/OrelSokolov/rqrcode.cr/actions/workflows/ci.yml/badge.svg)](https://github.com/OrelSokolov/rqrcode.cr/actions/workflows/ci.yml)
 
 A 1:1 Crystal port of [whitesmith/rqrcode](https://github.com/whitesmith/rqrcode)
 **2.2.0** (+ the core of **rqrcode_core 1.2.0**) — QR code encoding and

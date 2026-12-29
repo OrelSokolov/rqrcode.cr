@@ -173,7 +173,7 @@ describe RQRCode::QRCode do
   end
 
   it "as_png file — валидный PNG (проверяется Rust/ChunkyPNG-независимо: сигнатура, IHDR, IEND)" do
-    path = "/tmp/rqrcode_cr_unit.png"
+    path = File.join(Dir.tempdir, "rqrcode_cr_unit_#{Random::Secure.hex(4)}.png")
     RQRCode::QRCode.new("unit", size: 2, level: :m).as_png(file: path)
     data = File.read(path).to_slice
     data[0, 8].hexstring.should eq "89504e470d0a1a0a"

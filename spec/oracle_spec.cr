@@ -297,7 +297,7 @@ describe "RQRCode oracle" do
 
   it "png_save_and_bytes" do
     qr4 = FULL.new("hello world", size: 4)
-    path = "/tmp/rqrcode_cr_oracle.png"
+    path = File.join(Dir.tempdir, "rqrcode_cr_oracle_#{Random::Secure.hex(4)}.png")
     qr4.as_png(file: path)
     data = File.read(path).to_slice
     ihdr_w = IO::ByteFormat::BigEndian.decode(Int32, data[16, 4])
